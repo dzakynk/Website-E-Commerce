@@ -95,28 +95,42 @@
                     </div>
 
                     <!-- Product Info -->
+                    @php
+                        $catName = strtolower(trim($product->category->nama_kategori ?? ''));
+                        if (!$catName && isset($categories)) {
+                            $foundCat = $categories->firstWhere('id', $product->category_id);
+                            if ($foundCat) {
+                                $catName = strtolower(trim($foundCat->nama_kategori));
+                            }
+                        }
+                        $isCollab = str_contains($catName, 'collab') || str_contains($catName, 'colabor') || str_contains($catName, 'brand partner') || str_contains($catName, 'wilsen');
+                    @endphp
                     <div class="p-4">
                         <div class="flex items-start justify-between mb-2">
                             <h3 class="text-base font-semibold text-text line-clamp-2 flex-1 mr-2">
                                 {{ $product->nama_produk }}
                             </h3>
+                            @if(!$isCollab)
                             <span class="bg-secondary text-background text-xs px-2 py-1 rounded-full font-medium flex-shrink-0">
                                 {{ ucfirst($product->tipe_produk) }}
                             </span>
+                            @endif
                         </div>
 
                         <p class="text-text text-sm mb-3 line-clamp-2">
                             {{ $product->deskripsi ?? 'Deskripsi produk tidak tersedia' }}
                         </p>
 
+                        @if(!$isCollab)
                         <div class="flex items-center justify-between mb-3">
                             <span class="text-lg font-bold text-primary">
                                 Rp {{ number_format($product->harga, 0, ',', '.') }}
                             </span>
                         </div>
+                        @endif
 
                         <a href="{{ route('products.detail', $product->id) }}"
-                           class="block w-full bg-primary text-background py-2 px-4 rounded-lg text-sm font-medium hover:bg-secondary transition-colors text-center">
+                           class="block w-full bg-primary text-background py-2 px-4 rounded-lg text-sm font-medium hover:bg-secondary transition-colors text-center {{ $isCollab ? 'mt-4' : '' }}">
                             Lihat Detail
                         </a>
                     </div>

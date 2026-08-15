@@ -81,13 +81,21 @@ class UserResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                Tables\Actions\DeleteAction::make()
+                    ->hidden(fn (User $record): bool => $record->role === 'manajer'),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+                    Tables\Actions\DeleteBulkAction::make()
+                        ->action(function (\Illuminate\Support\Collection $records) {
+                            $records->reject(fn (User $record) => $record->role === 'manajer')
+                                    ->each(fn (User $record) => $record->delete());
+                        }),
                 ]),
-            ]);
+            ])
+            ->checkIfRecordIsSelectableUsing(
+                fn (User $record): bool => $record->role !== 'manajer'
+            );
     }
 
     public static function getRelations(): array
@@ -118,6 +126,10 @@ class UserResource extends Resource
 
     public static function canDelete(\Illuminate\Database\Eloquent\Model $record): bool
     {
+        if ($record->role === 'manajer') {
+            return false;
+        }
+
         return auth('admin')->check() && auth('admin')->user()->role === 'manajer';
     }
 }

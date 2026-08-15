@@ -19,7 +19,7 @@
                 <span class="w-8 h-8 bg-secondary text-background rounded-full flex items-center justify-center mr-3 text-sm font-bold">1</span>
                 Informasi Produk
             </h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 {{ !auth()->check() ? 'md:grid-cols-2' : '' }} gap-6">
                 <div class="group">
                     <label for="product-category" class="block text-sm font-semibold text-text mb-2 group-focus-within:text-primary transition-colors">Kategori Produk</label>
                     <div class="relative">
@@ -42,6 +42,7 @@
                         </div>
                     </div>
                 </div>
+                @if(!auth()->check())
                 <div class="group">
                     <label for="harga_estimasi" class="block text-sm font-semibold text-text mb-2 group-focus-within:text-primary transition-colors">Estimasi Budget (Opsional)</label>
                     <div class="relative">
@@ -52,6 +53,7 @@
                         </div>
                     </div>
                 </div>
+                @endif
             </div>
         </div>
 
@@ -69,10 +71,98 @@
             </div>
         </div>
 
-        <!-- File Upload -->
+        <!-- Size Table -->
         <div class="mb-8">
             <h4 class="text-lg font-semibold text-text mb-4 flex items-center">
                 <span class="w-8 h-8 bg-secondary text-background rounded-full flex items-center justify-center mr-3 text-sm font-bold">3</span>
+                Tabel Size
+            </h4>
+
+            <p class="text-sm text-text mb-3 font-semibold">Panduan Ukuran</p>
+
+            <!-- Scrollable Table -->
+            <div class="overflow-x-auto rounded-xl border border-secondary">
+                <table class="min-w-full text-sm text-center" style="min-width: 700px;">
+                    <thead>
+                        <tr class="bg-gray-100 border-b border-secondary">
+                            <th class="px-6 py-4 font-bold text-text border-r border-secondary text-left sticky left-0 bg-gray-100 z-10" style="min-width: 80px;">INT</th>
+                            <th class="px-6 py-4 font-bold text-text border-r border-secondary" style="min-width: 140px;">
+                                Panjang Atasan
+                                <div class="font-normal text-xs text-gray-500">(cm)</div>
+                            </th>
+                            <th class="px-6 py-4 font-bold text-text border-r border-secondary" style="min-width: 140px;">
+                                Lingkar Dada
+                                <div class="font-normal text-xs text-gray-500">(cm)</div>
+                            </th>
+                            <th class="px-6 py-4 font-bold text-text border-r border-secondary" style="min-width: 160px;">
+                                Panjang Lengan Baju
+                                <div class="font-normal text-xs text-gray-500">(cm)</div>
+                            </th>
+                            <th class="px-6 py-4 font-bold text-text border-r border-secondary" style="min-width: 120px;">
+                                Lebar
+                                <div class="font-normal text-xs text-gray-500">(cm)</div>
+                            </th>
+                            <th class="px-6 py-4 font-bold text-text" style="min-width: 140px;">
+                                Lebar Bahu
+                                <div class="font-normal text-xs text-gray-500">(cm)</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- S -->
+                        <tr class="border-b border-secondary hover:bg-accent/30 transition-colors">
+                            <td class="px-6 py-4 font-semibold text-text border-r border-secondary sticky left-0 bg-background z-10">S</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">71</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">106</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">57</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">53</td>
+                            <td class="px-6 py-4 text-text">42</td>
+                        </tr>
+                        <!-- M -->
+                        <tr class="border-b border-secondary hover:bg-accent/30 transition-colors">
+                            <td class="px-6 py-4 font-semibold text-text border-r border-secondary sticky left-0 bg-background z-10">M</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">73</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">110</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">59</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">55</td>
+                            <td class="px-6 py-4 text-text">44</td>
+                        </tr>
+                        <!-- L -->
+                        <tr class="border-b border-secondary hover:bg-accent/30 transition-colors">
+                            <td class="px-6 py-4 font-semibold text-text border-r border-secondary sticky left-0 bg-background z-10">L</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">75</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">114</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">60</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">57</td>
+                            <td class="px-6 py-4 text-text">46</td>
+                        </tr>
+                        <!-- XL -->
+                        <tr class="border-b border-secondary hover:bg-accent/30 transition-colors">
+                            <td class="px-6 py-4 font-semibold text-text border-r border-secondary sticky left-0 bg-background z-10">XL</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">78</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">118</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">62</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">59</td>
+                            <td class="px-6 py-4 text-text">48</td>
+                        </tr>
+                        <!-- XXL -->
+                        <tr class="hover:bg-accent/30 transition-colors">
+                            <td class="px-6 py-4 font-semibold text-text border-r border-secondary sticky left-0 bg-background z-10">XXL</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">80</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">123</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">63</td>
+                            <td class="px-6 py-4 text-text border-r border-secondary">61.5</td>
+                            <td class="px-6 py-4 text-text">50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- File Upload -->
+        <div class="mb-8">
+            <h4 class="text-lg font-semibold text-text mb-4 flex items-center">
+                <span class="w-8 h-8 bg-secondary text-background rounded-full flex items-center justify-center mr-3 text-sm font-bold">4</span>
                 Upload Referensi
             </h4>
             <div class="border-2 border-dashed border-secondary rounded-2xl p-8 text-center hover:border-primary hover:bg-accent/50 transition-all duration-200 group cursor-pointer" @click="$refs.fileInput.click()">
@@ -80,9 +170,7 @@
                 <div class="text-6xl mb-4 text-text group-hover:text-primary transition-colors">📷</div>
                 <p class="text-text mb-2 font-semibold group-hover:text-primary transition-colors">Klik untuk upload foto referensi</p>
                 <p class="text-sm text-text">Format: JPG, PNG, GIF (Max 5MB per file)</p>
-                <div class="mt-4 px-4 py-2 bg-secondary text-background rounded-lg text-sm inline-block">
-                    Pilih File
-                </div>
+                <div class="mt-4 px-4 py-2 bg-secondary text-background rounded-lg text-sm inline-block">Pilih File</div>
             </div>
             <div class="mt-4 space-y-2">
                 <template x-for="(file, index) in selectedFiles" :key="index">
@@ -91,7 +179,7 @@
                             <img :src="file.preview" class="w-10 h-10 object-cover rounded" :alt="file.name">
                             <span class="text-sm text-text" x-text="file.name"></span>
                         </div>
-                        <button @click="removeFile(index)" class="text-red-500 hover:text-red-700">
+                        <button type="button" @click="removeFile(index)" class="text-red-500 hover:text-red-700">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                             </svg>
@@ -100,7 +188,6 @@
                 </template>
             </div>
         </div>
-
 
         <!-- Submit Button -->
         @if(!auth()->check())
@@ -132,39 +219,18 @@ function customForm() {
 
         handleFileSelect(event) {
             const file = event.target.files[0];
-            if (file) {
-                // Check file size (5MB limit)
-                if (file.size > 5 * 1024 * 1024) {
-                    alert('File terlalu besar. Maksimal 5MB.');
-                    return;
-                }
-
-                // Create preview
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    this.selectedFiles.push({
-                        file: file,
-                        name: file.name,
-                        preview: e.target.result
-                    });
-                };
-                reader.readAsDataURL(file);
-            }
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) { alert('File terlalu besar. Maksimal 5MB.'); return; }
+            const reader = new FileReader();
+            reader.onload = (e) => this.selectedFiles.push({ file, name: file.name, preview: e.target.result });
+            reader.readAsDataURL(file);
         },
 
-        removeFile(index) {
-            this.selectedFiles.splice(index, 1);
-        },
+        removeFile(index) { this.selectedFiles.splice(index, 1); },
 
         submitForm() {
-
-            if (this.selectedFiles.length === 0) {
-                alert('Silakan upload minimal satu foto referensi.');
-                return false;
-            }
-
+            if (this.selectedFiles.length === 0) { alert('Silakan upload minimal satu foto referensi.'); return false; }
             this.isSubmitting = true;
-
             return true;
         }
     }

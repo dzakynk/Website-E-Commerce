@@ -48,60 +48,101 @@
     <!-- Categories Grid Section -->
     <section id="categories" class="py-24 bg-background">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-20">
-                <h2 class="text-4xl md:text-5xl font-black text-text mb-6">
-                    Pilih Kategori Favorit Anda
+            <div class="text-left mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-text mb-3">
+                    Pilih Kategori
                 </h2>
-                <p class="text-xl text-text max-w-3xl mx-auto">
-                    Jelajahi berbagai kategori produk fashion kami yang telah dikurasi khusus untuk memenuhi kebutuhan gaya Anda.
+                <p class="text-base text-textSecondary opacity-80 max-w-3xl">
+                    Temukan berbagai koleksi produk Ozzy Costume yang kami tawarkan untuk kebutuhan bisnis Anda.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
                 @forelse($categories as $category)
-                    <div class="bg-background rounded-3xl p-8 shadow-xl border border-secondary hover:shadow-2xl transition-all duration-300 transform hover:scale-105 group">
-                        <div class="text-center mb-6">
-                            <div class="w-20 h-20 bg-gradient-to-br from-secondary to-primary rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                                <span class="text-3xl">
-                                    @switch($category->nama_kategori)
-                                        @case('Pakaian')
-                                            👗
-                                            @break
-                                        @case('Aksesoris')
-                                            💍
-                                            @break
-                                        @case('Elektronik')
-                                            📱
-                                            @break
-                                        @default
-                                            📦
-                                    @endswitch
-                                </span>
+                    @php
+                        $catNameLower = strtolower(trim($category->nama_kategori));
+                        
+                        $isCollab = str_contains($catNameLower, 'collab') || str_contains($catNameLower, 'colabor') || str_contains($catNameLower, 'brand partner');
+                        $isMen = str_contains($catNameLower, 'men') || str_contains($catNameLower, 'pria');
+                        $isWomen = str_contains($catNameLower, 'women') || str_contains($catNameLower, 'wanita');
+
+                        if ($isCollab) {
+                            $displayTitle = 'WILSEN WILLIM';
+                            $displayDesc = 'Koleksi dari Wilsen Willim yang tersedia sebagai brand partner Ozzy Costume.';
+                            $unitLabel = 'Koleksi';
+                        } elseif ($isMen) {
+                            $displayTitle = "MEN'S CLOTHING";
+                            $displayDesc = 'Kategori produk pakaian pria dengan berbagai pilihan menarik.';
+                            $unitLabel = 'Produk';
+                        } elseif ($isWomen) {
+                            $displayTitle = "WOMEN'S CLOTHING";
+                            $displayDesc = 'Kategori produk pakaian wanita dengan berbagai pilihan menarik.';
+                            $unitLabel = 'Produk';
+                        } else {
+                            $displayTitle = strtoupper($category->nama_kategori);
+                            $displayDesc = $category->deskripsi ?? 'Kategori produk dengan berbagai pilihan menarik.';
+                            $unitLabel = 'Produk';
+                        }
+
+                        // Get representative banner image
+                        $firstProduct = $category->products->first();
+                        $bannerImg = null;
+                        if ($firstProduct && $firstProduct->foto) {
+                            $path = $firstProduct->foto;
+                            $fullPath = str_contains($path, 'products/') ? $path : 'products/' . $path;
+                            $bannerImg = asset('storage/' . $fullPath);
+                        }
+                    @endphp
+
+                    <div onclick="window.location.href='/products?category={{ $category->id }}'"
+                         class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-xl border border-secondary hover:border-primary/40 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer group flex flex-col justify-between">
+                        <div>
+                            <!-- Icon Circle Header -->
+                            <div class="w-20 h-20 rounded-full bg-[#F5E8DC] flex items-center justify-center mx-auto mb-5 group-hover:scale-105 transition-transform duration-300 shadow-inner">
+                                @if($isCollab)
+                                    <div class="text-[#6B492B] text-center font-serif">
+                                        <div class="text-xl font-bold leading-none">WW</div>
+                                        <div class="text-[7px] font-bold tracking-widest uppercase mt-0.5">WILSEN WILLIM</div>
+                                    </div>
+                                @elseif($isMen)
+                                    <!-- Suit Icon -->
+                                    <svg class="w-10 h-10 text-[#6B492B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 4l5 4 5-4m-10 0v16l5-3 5 3V4M7 4h10"></path>
+                                    </svg>
+                                @elseif($isWomen)
+                                    <!-- Mannequin / Dress Icon -->
+                                    <svg class="w-10 h-10 text-[#6B492B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2a2 2 0 00-2 2v2a4 4 0 00-4 4v4a2 2 0 002 2h8a2 2 0 002-2v-4a4 4 0 00-4-4V4a2 2 0 00-2-2zM9 16v6m6-6v6"></path>
+                                    </svg>
+                                @else
+                                    <span class="text-3xl">📦</span>
+                                @endif
                             </div>
-                            <h3 class="text-2xl font-bold text-text mb-2">{{ $category->nama_kategori }}</h3>
-                            <p class="text-text text-center leading-relaxed">
-                                @switch($category->nama_kategori)
-                                    @case('Pakaian')
-                                        Koleksi pakaian terbaru dengan desain modern dan bahan berkualitas tinggi.
-                                        @break
-                                    @case('Aksesoris')
-                                        Lengkapi gaya Anda dengan aksesoris fashion yang stylish dan fungsional.
-                                        @break
-                                    @case('Elektronik')
-                                        Gadget dan elektronik terbaru untuk melengkapi kebutuhan sehari-hari.
-                                        @break
-                                    @default
-                                        Kategori produk dengan berbagai pilihan menarik.
-                                @endswitch
+
+                            <!-- Title -->
+                            <h3 class="text-xl font-extrabold text-center text-text mb-2 tracking-wide uppercase">{{ $displayTitle }}</h3>
+
+                            <!-- Description -->
+                            <p class="text-xs text-center text-textSecondary opacity-80 leading-relaxed mb-6 px-2 min-h-[36px]">
+                                {{ $displayDesc }}
                             </p>
+
+                            <!-- Banner Image Box -->
+                            <div class="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-accent mb-6 border border-secondary">
+                                @if($bannerImg)
+                                    <img src="{{ $bannerImg }}" alt="{{ $displayTitle }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                @else
+                                    <div class="w-full h-full flex items-center justify-center text-4xl text-textSecondary opacity-40">
+                                        👔
+                                    </div>
+                                @endif
+                            </div>
                         </div>
-                        <div class="text-center text-sm text-text">
-                            <span class="flex items-center justify-center">
-                                <svg class="w-4 h-4 mr-1 text-secondary" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                </svg>
-                                {{ $category->products->count() }} Produk
-                            </span>
+
+                        <!-- Footer Badge -->
+                        <div class="text-center text-xs font-semibold text-textSecondary flex items-center justify-center gap-1.5 pt-2 border-t border-gray-100">
+                            <span class="w-4 h-4 rounded-full bg-[#D4A373]/20 text-[#8B5E34] flex items-center justify-center text-[10px] font-bold">✓</span>
+                            <span>{{ $category->products->count() }} {{ $unitLabel }}</span>
                         </div>
                     </div>
                 @empty
@@ -117,14 +158,16 @@
                 @endforelse
             </div>
 
-            <div class="text-center">
-                <a href="/products" class="inline-flex items-center px-8 py-4 bg-primary text-white font-bold rounded-2xl hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 shadow-xl">
-                    <span>Lihat Semua Produk</span>
-                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                    </svg>
-                </a>
+            <!-- B2B Notice Box -->
+            <div class="bg-[#FAF7F2] border border-[#EFE8DF] rounded-2xl p-5 flex items-center gap-4 max-w-7xl mx-auto shadow-sm">
+                <div class="w-8 h-8 rounded-full bg-[#D4A373]/30 text-[#8B5E34] flex items-center justify-center flex-shrink-0 font-bold text-sm">i</div>
+                <div>
+                    <h4 class="font-bold text-text text-sm mb-0.5">Website ini merupakan katalog B2B.</h4>
+                    <p class="text-xs text-textSecondary opacity-80">Produk yang ditampilkan hanya untuk informasi dan katalog, tidak untuk pembelian langsung.</p>
+                </div>
             </div>
+        </div>
+    </section>
         </div>
     </section>
 
@@ -177,6 +220,10 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                             @foreach($category->products->take(4) as $product)
+                                @php
+                                    $catName = strtolower(trim($category->nama_kategori ?? $product->category->nama_kategori ?? ''));
+                                    $isCollab = str_contains($catName, 'collab') || str_contains($catName, 'colabor') || str_contains($catName, 'brand partner') || str_contains($catName, 'wilsen');
+                                @endphp
                                 <div onclick="openProductModal('{{ $product->id }}')" class="bg-background rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 cursor-pointer group overflow-hidden border border-secondary">
                                     <div class="aspect-square bg-surface flex items-center justify-center text-6xl group-hover:scale-110 transition-transform duration-300">
                                         @if($product->foto && file_exists(public_path('storage/' . $product->foto)))
@@ -188,14 +235,18 @@
                                     <div class="p-6">
                                         <div class="flex justify-between items-start mb-3">
                                             <h3 class="text-lg font-bold text-text group-hover:text-primary transition-colors line-clamp-2">{{ $product->nama_produk }}</h3>
+                                            @if(!$isCollab)
                                             <span class="bg-primary text-white text-xs px-2 py-1 rounded-full font-semibold ml-2 flex-shrink-0">
                                                 {{ ucfirst($product->tipe_produk) }}
                                             </span>
+                                            @endif
                                         </div>
                                         <p class="text-text text-sm mb-4 line-clamp-2">{{ $product->deskripsi ?? 'Deskripsi produk tidak tersedia' }}</p>
+                                        @if(!$isCollab)
                                         <div class="text-2xl font-black text-primary">
                                             Rp {{ number_format($product->harga, 0, ',', '.') }}
                                         </div>
+                                        @endif
                                         <button onclick="event.stopPropagation(); window.location.href='/products/{{ $product->id }}'" class="mt-4 w-full bg-primary text-white py-2 px-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
                                             View
                                         </button>

@@ -50,23 +50,31 @@
                     </div>
 
                     <!-- Product Info -->
+                    @php
+                        $catName = strtolower(trim($product->category->nama_kategori ?? ''));
+                        $isCollab = str_contains($catName, 'collab') || str_contains($catName, 'colabor') || str_contains($catName, 'brand partner');
+                    @endphp
                     <div class="p-6">
                         <div class="flex justify-between items-start mb-3">
                             <h3
                                 class="text-lg font-bold text-text group-hover:text-primary transition-colors line-clamp-2">
                                 {{ $product->nama_produk }}</h3>
+                            @if(!$isCollab)
                             <span
                                 class="bg-primary text-white text-xs px-2 py-1 rounded-full font-semibold ml-2 flex-shrink-0">
                                 {{ ucfirst($product->tipe_produk) }}
                             </span>
+                            @endif
                         </div>
 
                         <p class="text-text text-sm mb-4 line-clamp-2">
                             {{ $product->deskripsi ?? 'Deskripsi produk tidak tersedia' }}</p>
 
+                        @if(!$isCollab)
                         <div class="text-2xl font-black text-primary">
                             Rp {{ number_format($product->harga, 0, ',', '.') }}
                         </div>
+                        @endif
 
                         <!-- View Button -->
                         <button @click="window.location.href='/products/{{ $product->id }}'"

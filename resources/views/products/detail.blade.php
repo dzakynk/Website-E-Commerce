@@ -93,6 +93,10 @@
                     </div>
 
                     <!-- Product Information -->
+                    @php
+                        $catName = strtolower(trim($product->category->nama_kategori ?? ''));
+                        $isCollab = str_contains($catName, 'collab') || str_contains($catName, 'colabor') || str_contains($catName, 'brand partner') || str_contains($catName, 'wilsen');
+                    @endphp
                     <div class="space-y-8">
                         <!-- Product Header -->
                         <div>
@@ -102,13 +106,16 @@
                                         {{ $product->category->nama_kategori }}
                                     </span>
                                 @endif
+                                @if(!$isCollab)
                                 <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium {{ $product->tipe_produk === 'custom' ? 'bg-accent text-text border border-border' : 'bg-primary text-accent' }}">
                                     {{ $product->tipe_produk === 'custom' ? 'Custom Order' : 'Ready Stock' }}
                                 </span>
+                                @endif
                             </div>
 
                             <h1 class="text-3xl lg:text-4xl font-bold text-text mb-4 leading-tight">{{ $product->nama_produk }}</h1>
 
+                            @if(!$isCollab)
                             <!-- Sales Info -->
                             <div class="flex items-center gap-4 mb-6">
                                 <span class="text-sm text-textSecondary opacity-80">{{ $product->terjual ?? 0 }} terjual</span>
@@ -135,10 +142,11 @@
                                     </span>
                                 @endif
                             </div>
+                            @endif
                         </div>
 
                         <!-- Size Selection -->
-                        @if($product->tipe_produk === 'ready' && $product->variants && $product->variants->count() > 0)
+                        @if(!$isCollab && $product->tipe_produk === 'ready' && $product->variants && $product->variants->count() > 0)
                             <div>
                                 <h3 class="text-lg font-semibold text-text mb-4">Pilih Ukuran</h3>
                                 <div class="grid grid-cols-4 gap-3 mb-6" id="size-buttons">
@@ -157,6 +165,7 @@
                         @endif
 
                         <!-- Action Buttons -->
+                        @if(!$isCollab)
                         <div class="space-y-4">
                             <div class="flex gap-4">
                                 <button @click="addToCart({{ $product->id }}, selectedVariantId, {{ auth()->check() ? 'true' : 'false' }})"
@@ -182,6 +191,7 @@
                                 @endif
                             </div>
                         </div>
+                        @endif
 
                         <!-- Product Description -->
                         <div class="mt-8">
@@ -199,6 +209,7 @@
                                     <span class="text-textSecondary opacity-80">Kategori</span>
                                     <span class="text-text font-medium">{{ $product->category->nama_kategori ?? 'Tidak dikategorikan' }}</span>
                                 </div>
+                                @if(!$isCollab)
                                 <div class="flex justify-between py-2 border-b border-border">
                                     <span class="text-textSecondary opacity-80">Tipe Produk</span>
                                     <span class="text-text font-medium">{{ $product->tipe_produk === 'custom' ? 'Custom Order' : 'Ready Stock' }}</span>
@@ -212,6 +223,7 @@
                                         <span class="text-textSecondary opacity-80">Pengiriman</span>
                                         <span class="text-text font-medium">Estimasi 2-5 hari kerja</span>
                                     </div>
+                                @endif
                                 @endif
                             </div>
                         </div>
@@ -395,6 +407,9 @@
                             price = product.variants[0].price_adjustment;
                         }
 
+                        let catStr = (product.category && product.category.nama_kategori) ? product.category.nama_kategori.toLowerCase().trim() : '';
+                        let isCollabProduct = catStr.includes('collab') || catStr.includes('colabor') || catStr.includes('brand partner');
+
                         return `
                             <a href="/products/${product.id}" class="group bg-background rounded-2xl shadow-lg overflow-hidden border border-border hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
                                 <div class="aspect-square bg-accent overflow-hidden">
@@ -414,6 +429,7 @@
                                     <h3 class="text-lg font-bold text-text mb-2 line-clamp-2 group-hover:text-primary transition-colors">
                                         ${product.nama_produk}
                                     </h3>
+                                    ${!isCollabProduct ? `
                                     <div class="flex items-center justify-between">
                                         <span class="text-xl font-bold text-primary">
                                             Rp ${new Intl.NumberFormat('id-ID').format(price)}
@@ -422,6 +438,7 @@
                                             `<span class="text-sm text-textSecondary opacity-80">${product.terjual} terjual</span>` : ''
                                         }
                                     </div>
+                                    ` : ''}
                                 </div>
                             </a>
                         `;
