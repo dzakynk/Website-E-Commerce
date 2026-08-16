@@ -19,7 +19,7 @@
                 <span class="w-8 h-8 bg-secondary text-background rounded-full flex items-center justify-center mr-3 text-sm font-bold">1</span>
                 Informasi Produk
             </h4>
-            <div class="grid grid-cols-1 {{ !auth()->check() ? 'md:grid-cols-2' : '' }} gap-6">
+            <div class="grid grid-cols-1 gap-6">
                 <div class="group">
                     <label for="product-category" class="block text-sm font-semibold text-text mb-2 group-focus-within:text-primary transition-colors">Kategori Produk</label>
                     <div class="relative">
@@ -42,18 +42,6 @@
                         </div>
                     </div>
                 </div>
-                @if(!auth()->check())
-                <div class="group">
-                    <label for="harga_estimasi" class="block text-sm font-semibold text-text mb-2 group-focus-within:text-primary transition-colors">Estimasi Budget (Opsional)</label>
-                    <div class="relative">
-                        <input type="number" id="harga_estimasi" name="harga_estimasi" min="0" step="1000" placeholder="Masukkan estimasi harga"
-                               class="w-full px-4 py-3 pl-12 border border-secondary rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-accent focus:bg-background">
-                        <div class="absolute left-3 top-3.5 text-text group-focus-within:text-primary transition-colors">
-                            <span class="text-sm font-semibold">Rp</span>
-                        </div>
-                    </div>
-                </div>
-                @endif
             </div>
         </div>
 
